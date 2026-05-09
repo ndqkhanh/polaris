@@ -1,0 +1,24 @@
+apiVersion: lyra.dev/v3
+kind: SourceBundle
+name: polaris
+version: 0.7.0
+description: Long-running polymath research partner — daemon + lifecycle + 20 bright-lines + domain shells.
+dual_use: false
+smoke_eval_threshold: 0.95
+persona: persona.md
+skills: skills/
+tools:
+  - kind: native
+    name: polaris_lifecycle
+  - kind: mcp
+    name: polaris_daemon
+    server: stdio:./tools/mcp_server.py
+memory:
+  seed: memory/seed.md
+evals:
+  golden: evals/golden.jsonl
+  rubric: evals/rubric.md
+verifier:
+  domain: research-lifecycle
+  command: python verifier/checker.py
+  budget_seconds: 600

@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright_cache/
+build/
+dist/
+
+# Ara session + program state — keep root, gitignore everything inside
+.ara/*
+!.ara/.gitkeep
+!.ara/policy.yaml
+
+# MkDocs Material build output (source of truth lives in docs/*.md)
+site/
+
+# Local virtual envs
+.venv/
+venv/
+
+# OS junk
+.DS_Store
+Thumbs.db

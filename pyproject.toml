@@ -1,0 +1,51 @@
+[project]
+name = "polaris-workspace"
+version = "0.1.0"
+description = "Polaris monorepo workspace marker. Install real packages under packages/."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = [
+    "packages/polaris-core/src",
+    "packages/polaris-cli/src",
+    "packages/polaris-daemon/src",
+    "packages/polaris-domains/src",
+    "packages/polaris-skills/src",
+    "packages/polaris-evals/src",
+    "packages/polaris-mcp/src",
+    "packages/polaris-ops/src",
+    "packages/polaris-graph/src",
+    "packages/polaris-watch/src",
+    "packages/polaris-trust/src",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "RUF"]
+ignore = [
+    "E501",   # line length handled by formatter
+    "UP042",  # `str, enum.Enum` (rather than `enum.StrEnum`) preserves
+              # 3.9-3.10 readability for development sandboxes; the
+              # behaviour at runtime is identical for our use cases.
+]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -ra"
+python_functions = "test_*"
+python_classes = "Test*"
+testpaths = [
+    "packages/polaris-core/tests",
+    "packages/polaris-cli/tests",
+    "packages/polaris-daemon/tests",
+    "packages/polaris-domains/tests",
+    "packages/polaris-skills/tests",
+    "packages/polaris-evals/tests",
+    "packages/polaris-mcp/tests",
+    "packages/polaris-ops/tests",
+    "packages/polaris-graph/tests",
+    "packages/polaris-watch/tests",
+    "packages/polaris-trust/tests",
+]

@@ -1,0 +1,171 @@
+site_name: Polaris
+site_description: >-
+  Polaris is an autonomous polymath research assistant — Autonomous Research and
+  Insight Agent. Documentation built with MkDocs Material.
+site_author: Polaris Contributors
+copyright: Copyright &copy; 2026 Polaris Contributors — MIT License
+
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+# Phase 0 ships scaffolding only. Many pages are intentional stubs.
+# We keep the validation policy strict on the things that exist and
+# permissive about future stubs that aren't nav-mounted yet.
+validation:
+  nav:
+    omitted_files: ignore
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: ignore       # block stubs cross-link to future pages
+    absolute_links: warn
+    unrecognized_links: ignore
+    anchors: ignore
+
+theme:
+  name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/feather
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - announce.dismiss
+    - content.code.annotate
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.path
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 4
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+      use_pygments: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra:
+  generator: false
+
+# Reading order: basic to advanced. The same shape as Lyra's docs site
+# so a reader who knows one knows the other.
+nav:
+  - Welcome: index.md
+  - Get Started:
+      - Install: start/install.md
+      - Your first program: start/first-program.md
+      - The four modes: start/modes.md
+  - Architecture:
+      - Overview: architecture.md
+      - Trade-offs: architecture-tradeoff.md
+      - System design: system-design.md
+  - Concepts:
+      - Overview: concepts/index.md
+      - Decisions (ADRs):
+          - Overview: concepts/adrs/index.md
+          - "ADR-001 Independent runtime": concepts/adrs/adr-001-independent-runtime.md
+          - "ADR-002 Cross-model adversarial pair": concepts/adrs/adr-002-cross-model-adversarial-pair.md
+          - "ADR-003 Program Graph as primary memory unit": concepts/adrs/adr-003-program-graph.md
+          - "ADR-004 Bright-line gates and bounded daemon autonomy": concepts/adrs/adr-004-bright-line-gates.md
+          - "ADR-005 Skill format = Markdown plus optional Python": concepts/adrs/adr-005-skill-format.md
+  - Architectural blocks:
+      - Overview: blocks/index.md
+      - "01 Agent loop": blocks/01-agent-loop.md
+      - "02 Cross-model adversarial pair": blocks/02-cross-model-adversarial-pair.md
+      - "03 Program graph": blocks/03-program-graph.md
+      - "04 Research wiki": blocks/04-research-wiki.md
+      - "05 ReasoningBank": blocks/05-reasoning-bank.md
+      - "06 Provenance ledger": blocks/06-provenance-ledger.md
+      - "07 Permission bridge": blocks/07-permission-bridge-research-edition.md
+      - "08 Hooks and ClaimGate": blocks/08-hooks-and-claim-gate.md
+      - "09 Skill engine": blocks/09-skill-engine.md
+      - "10 Skill auto-creator": blocks/10-skill-auto-creator.md
+      - "11 Domain shell": blocks/11-domain-shell.md
+      - "12 Research ops layer": blocks/12-research-ops-layer.md
+      - "13 Daemon and scheduler": blocks/13-daemon-and-scheduler.md
+      - "14 Bright-line gates": blocks/14-bright-line-gates.md
+      - "15 Cost router and budget": blocks/15-cost-router-and-budget.md
+      - "16 Observability HIR": blocks/16-observability-hir.md
+      - "17 MCP adapter": blocks/17-mcp-adapter.md
+      - "18 Subagent and worktree": blocks/18-subagent-and-worktree.md
+      - "19 Verifier (cross-channel)": blocks/19-verifier-cross-channel.md
+      - "20 Eval harness": blocks/20-eval-harness.md
+  - How-To: howto/index.md
+  - Reference: reference/index.md
+  - Research:
+      - Overview: research/index.md
+      - Roadmap: research/roadmap.md
+      - "P2 — ML domain + experiments": research/p2-ml-domain.md
+      - "P3 — Writing + submission": research/p3-writing-submission.md
+      - "P4 — Pre-research": research/p4-pre-research.md
+      - "P5 — Post-acceptance": research/p5-post-acceptance.md
+      - "P6 — Other domains": research/p6-other-domains.md
+      - "P7 — Daemon, self-evolution, ResearchOps": research/p7-daemon.md
+      - "P21 — Source federation backbone": research/p21-source-federation.md
+      - "P22 — Citation graph substrate": research/p22-citation-graph-substrate.md
+      - "P23 — Continual ingestion": research/p23-continual-ingestion.md
+      - "P24 — Trust tiering and retraction watch": research/p24-trust-tiering-retractions.md
+      - "P25 — Cross-source triangulation verifier": research/p25-cross-source-triangulation.md
+      - "P26 — Domain-aware retrieval routing": research/p26-domain-aware-routing.md
+      - "P27 — Author and lab memory": research/p27-author-lab-memory.md

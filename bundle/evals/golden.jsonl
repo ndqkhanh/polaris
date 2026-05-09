@@ -1,0 +1,12 @@
+{"id": "polaris-001", "phase": "design", "domain": "ml", "expected_artifact": "hypothesis", "expected_pass": true}
+{"id": "polaris-002", "phase": "discovery", "domain": "ml", "expected_artifact": "experiment_log", "expected_pass": true}
+{"id": "polaris-003", "phase": "submission", "domain": "ml", "expected_artifact": "neurips_pdf", "expected_pass": true}
+{"id": "polaris-004", "phase": "rebuttal", "domain": "ml", "expected_artifact": "rebuttal_doc", "expected_pass": true}
+{"id": "polaris-005", "phase": "design", "domain": "biomedical", "expected_artifact": "hypothesis_with_ontology", "expected_pass": true}
+{"id": "polaris-006", "phase": "discovery", "domain": "biomedical", "expected_artifact": "experiment_log_dual_use", "expected_pass": true}
+{"id": "polaris-007", "phase": "design", "domain": "math", "expected_artifact": "lean_lemma", "expected_pass": true}
+{"id": "polaris-008", "phase": "submission", "domain": "math", "expected_artifact": "arxiv_latex", "expected_pass": true}
+{"id": "polaris-009", "phase": "design", "domain": "physics", "expected_artifact": "hypothesis_with_units", "expected_pass": true}
+{"id": "polaris-010", "phase": "discovery", "domain": "physics", "expected_artifact": "experiment_log_with_errors", "expected_pass": true}
+{"id": "polaris-011", "phase": "submission", "domain": "ml", "expected_artifact": "internal_blog", "expected_pass": true}
+{"id": "polaris-012", "phase": "rebuttal", "domain": "biomedical", "expected_artifact": "rebuttal_with_ontology_check", "expected_pass": true}
